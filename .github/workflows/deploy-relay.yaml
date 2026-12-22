@@ -17,14 +17,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Build & push docker image to GAR
-        uses: nais/docker-build-push@ceabe305c64640175f133b7e59af6666b0a3c46c
+        uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7
         id: docker-build-push
         with:
           team: delta
           pull: true
           docker_context: nginx-relay/
           image_suffix: relay
-      - uses: nais/deploy/actions/deploy@420caaa3a59af9aca910e372e5b7a85f3c7cd553
+      - uses: nais/deploy/actions/deploy@1ead4f74856225c2cb9edfe1acbf508407175dc0
         env:
           CLUSTER: prod-gcp
           RESOURCE: nginx-relay/nais.yaml
